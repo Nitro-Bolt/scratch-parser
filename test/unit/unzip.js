@@ -27,7 +27,7 @@ test('spec', function (t, done) {
 });
 
 test('sb', function (t, done) {
-    var buffer = new Buffer(fixtures.sb);
+    var buffer = Buffer.from(fixtures.sb);
     unzip(buffer, false, function (err, res) {
         assert.equal(typeof err, 'string');
         assert.equal(err.startsWith(errorMessage), true);
@@ -37,7 +37,7 @@ test('sb', function (t, done) {
 });
 
 test('sb2', function (t, done) {
-    var buffer = new Buffer(fixtures.sb2);
+    var buffer = Buffer.from(fixtures.sb2);
     unzip(buffer, false, function (err, res) {
         assert.equal(err, null);
         assert.equal(Array.isArray(res), true);
@@ -51,7 +51,7 @@ test('sb2', function (t, done) {
 });
 
 test('sb2 with nested folder', function (t, done) {
-    var buffer = new Buffer(fixtures.sb2Nested);
+    var buffer = Buffer.from(fixtures.sb2Nested);
     unzip(buffer, false, function (err, res) {
         assert.equal(err, null);
         assert.equal(Array.isArray(res), true);
@@ -65,7 +65,7 @@ test('sb2 with nested folder', function (t, done) {
 });
 
 test('zip without project json', function (t, done) {
-    var buffer = new Buffer(fixtures.zipNoProjectJSON);
+    var buffer = Buffer.from(fixtures.zipNoProjectJSON);
     unzip(buffer, false, function (err, res) {
         assert.equal(typeof err, 'string');
         assert.equal(err.startsWith(errorMessage), true);
@@ -75,7 +75,7 @@ test('zip without project json', function (t, done) {
 });
 
 test('zip with fake project json', function (t, done) {
-    var buffer = new Buffer(fixtures.zipFakeProjectJSON);
+    var buffer = Buffer.from(fixtures.zipFakeProjectJSON);
     unzip(buffer, false, function (err, res) {
         assert.equal(err, null);
         assert.equal(Array.isArray(res), true);
