@@ -103,8 +103,7 @@ test('invalid string', function (t, done) {
 });
 
 test('undefined', function (t, done) {
-    var foo;
-    unpack(false, foo, function (err, res) {
+    unpack(false, undefined, function (err, res) {
         assert.equal(typeof err, 'string');
         assert.equal(typeof res, 'undefined');
         done();

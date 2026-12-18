@@ -10,7 +10,7 @@
     "url": "https://github.com/LLK/scratch-parser.git"
   },
   "scripts": {
-    "test:lint": "eslint . --ext=js",
+    "test:lint": "eslint",
     "test:unit": "node --test test/unit/*.js",
     "test:integration": "node --test test/integration/*.js",
     "test:coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info test/unit/*.js test/integration/*.js",
@@ -25,10 +25,10 @@
     "pify": "4.0.1"
   },
   "devDependencies": {
-    "babel-eslint": "10.1.0",
-    "eslint": "^8.0.0",
-    "eslint-config-scratch": "9.0.3",
-    "glob": "^7.0.6"
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "glob": "^7.0.6",
+    "globals": "17.15.0"
   },
   "engines": {
     "node": ">=8.0"

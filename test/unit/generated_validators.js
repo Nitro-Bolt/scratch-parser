@@ -29,7 +29,6 @@ test('generated validators behave the same as ajv', () => {
     const ajv = builder.createAjv();
     const pairs = {};
     for (const [fileName, schemas] of Object.entries(builder.FILES)) {
-        // eslint-disable-next-line global-require
         const generated = require(path.join(builder.OUTPUT_DIRECTORY, fileName));
         for (const [exportName, schema] of Object.entries(schemas)) {
             pairs[`${fileName} ${exportName}`] = [ajv.getSchema(schema.$id), generated[exportName]];
