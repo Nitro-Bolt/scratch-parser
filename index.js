@@ -7,7 +7,7 @@ var validate = promisify(require('./lib/validate'));
 /**
   * Unpacks, parses, validates, and analyzes Scratch projects. If successful,
   * will return a valid Scratch project object with appended metadata.
-  * @param {Buffer | string} input    Buffer or string representing project
+  * @param {ArrayBuffer | ArrayBufferView | string} input Binary data or string representing project
   * @param {boolean}         isSprite Whether this is a sprite (true) or whole project (false)
   * @param {Function}        callback Returns error or project data
   */

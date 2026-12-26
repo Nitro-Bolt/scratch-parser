@@ -1,23 +1,19 @@
 var fs = require('fs');
-var glob = require('glob');
 var path = require('path');
 
-// Build file listings
-var sb = glob.sync(path.resolve(__dirname, './data/*.sb'));
-var sb2 = glob.sync(path.resolve(__dirname, './data/*.sb2'));
-var sb3 = glob.sync(path.resolve(__dirname, './data/*.sb3'));
-var sprite2 = glob.sync(path.resolve(__dirname, './data/*.sprite2'));
+const dataDirectory = path.join(__dirname, 'data');
+const readFixtures = extension => fs.globSync('*.' + extension, {cwd: dataDirectory})
+    .sort()
+    .map(file => fs.readFileSync(path.join(dataDirectory, file)));
+
+var sb = readFixtures('sb');
+var sb2 = readFixtures('sb2');
+var sb3 = readFixtures('sb3');
+var sprite2 = readFixtures('sprite2');
 // Sprite2 and Sprite3 jsons have modified file extensions
 // so that they don't get caught here but can still be used by the
 // validate unit tests
-var json = glob.sync(path.resolve(__dirname, './data/*.json'));
-
-// Read files and convert to buffers
-for (var a in sb) sb[a] = fs.readFileSync(sb[a]);
-for (var b in sb2) sb2[b] = fs.readFileSync(sb2[b]);
-for (var c in sb3) sb3[c] = fs.readFileSync(sb3[c]);
-for (var d in json) json[d] = fs.readFileSync(json[d]);
-for (var f in sprite2) sprite2[f] = fs.readFileSync(sprite2[f]);
+var json = readFixtures('json');
 
 // Return listings
 module.exports = {

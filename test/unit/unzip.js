@@ -110,8 +110,7 @@ test('random string instead of zip, sprite', function (t, done) {
 });
 
 test('undefined', function (t, done) {
-    var foo;
-    unzip(foo, false, function (err, obj) {
+    unzip(undefined, false, function (err, obj) {
         assert.equal(typeof err, 'string');
         assert.equal(err.startsWith(errorMessage), true);
         assert.equal(typeof obj, 'undefined');

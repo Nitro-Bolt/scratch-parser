@@ -103,8 +103,7 @@ test('invalid string', function (t, done) {
 });
 
 test('undefined', function (t, done) {
-    var foo;
-    unpack(false, foo, function (err, res) {
+    unpack(false, undefined, function (err, res) {
         assert.equal(typeof err, 'string');
         assert.equal(typeof res, 'undefined');
         done();
@@ -123,6 +122,64 @@ test('object', function (t, done) {
     unpack(false, {}, function (err, obj) {
         assert.equal(typeof err, 'string');
         assert.equal(typeof obj, 'undefined');
+        done();
+    });
+});
+
+test('browser binary inputs', async function (t) {
+    var json = fixtures.json;
+    var sb2 = fixtures.sb2;
+    var copy = function (buffer) {
+        return new Uint8Array(buffer);
+    };
+    var inputs = {
+        'Uint8Array json': copy(json),
+        'ArrayBuffer json': copy(json).buffer,
+        'Uint8Array json with offset': (function () {
+            var padded = new Uint8Array(json.length + 3);
+            padded.set(json, 3);
+            return padded.subarray(3);
+        }()),
+        'DataView json': new DataView(copy(json).buffer),
+        'plain array json': Array.from(json),
+        'Uint8Array sb2': copy(sb2),
+        'ArrayBuffer sb2': copy(sb2).buffer
+    };
+    for (var name in inputs) {
+        await t.test(name, function () {
+            return new Promise(function (resolve) {
+                unpack(inputs[name], false, function (err, res) {
+                    assert.equal(err, null);
+                    assert.doesNotThrow(function () {
+                        JSON.parse(res[0]);
+                    });
+                    resolve();
+                });
+            });
+        });
+    }
+});
+
+test('does not need the Buffer global', function (t, done) {
+    var input = new Uint8Array(fixtures.json);
+    var savedBuffer = globalThis.Buffer;
+    delete globalThis.Buffer;
+    try {
+        // The non-zip path calls the callback synchronously
+        unpack(input, false, function (err, res) {
+            assert.equal(err, null);
+            assert.equal(typeof res[0], 'string');
+        });
+    } finally {
+        globalThis.Buffer = savedBuffer;
+    }
+    done();
+});
+
+test('number', function (t, done) {
+    unpack(5, false, function (err, res) {
+        assert.equal(typeof err, 'string');
+        assert.equal(typeof res, 'undefined');
         done();
     });
 });
